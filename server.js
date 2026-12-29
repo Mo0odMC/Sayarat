@@ -11,6 +11,7 @@ const morgan = require("morgan");
 const isSignedIn = require("./middleware/is-signed-in");
 const passUserToView = require("./middleware/pass-user-to-view");
 const authCtrl = require("./controller/auth");
+const carCtrl = require("./controller/car");
 
 // ---------- MONGODB CONNECTION ------------- //
 mongoose.connect(process.env.MONGODB_URI);
@@ -42,6 +43,12 @@ app.get("/auth/sign-in", authCtrl.showSignInForm);
 app.post("/auth/sign-in", authCtrl.signIn);
 app.delete("/auth/sign-out", authCtrl.signOut);
 app.get("/dashboard", isSignedIn, authCtrl.showDashboard);
+app.get("/index", isSignedIn, carCtrl.index);
+app.get("/cars/:id/edit", isSignedIn, carCtrl.edit);
+app.get("/cars/new", isSignedIn, carCtrl.newCar);
+app.post("/cars", isSignedIn, carCtrl.create);
+app.put("/cars/:id", isSignedIn, carCtrl.update);
+app.get("/cars/:id", isSignedIn, carCtrl.show);
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000

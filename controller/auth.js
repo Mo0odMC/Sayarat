@@ -2,7 +2,7 @@ const User = require("../models/user.js");
 const bcrypt = require("bcrypt");
 
 let home = (req, res) => {
-  res.render("home.ejs", { user: req.session.user });
+  res.render("home.ejs", { user: req.session.user , title: "Home Page" });
 };
 const showSignUpForm = (req, res) => {
   res.render("auth/sign-up.ejs", { title: "Sign Up" });

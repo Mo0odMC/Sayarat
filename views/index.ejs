@@ -1,0 +1,26 @@
+
+    <%- include("./partials/head") %>
+    <%- include("./partials/navbar") %>
+
+    <main>
+      <h1>Car Inventory</h1>
+
+      <div class="car-list">
+          <% cars.forEach((car) => { %>
+            <a class="car-card" href="/cars/<%= car._id %>">
+                        
+                <img class="car-image" src="<%= car.image %>" alt="<%= car.brand %> <%= car.model %>" />
+                
+                <h2><%= car.brand %> <%= car.model %></h2>
+                
+                <p>Year: <%= car.year %></p>
+                <p>Color: <%= car.color %></p>
+                <p>Mileage: <%= car.mileage %> KM</p>
+                
+                <h3 class="price"><%= car.price %> BHD</h3>
+             <% }) %>
+                </div>
+      </div>
+    </main>
+  </body>
+</html>

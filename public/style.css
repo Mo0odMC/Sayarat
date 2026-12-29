@@ -1,0 +1,230 @@
+/* -------------------- Theme -------------------- */
+
+:root {
+  --background: #f4f6f8;
+  --text: #1e293b;
+  --primary: #0f172a;
+  --secondary: #2563eb;
+  --accent: #dc2626;
+  --surface: #ffffff;
+  --border: #cbd5e1;
+  --success: #15803d;
+}
+
+/* -------------------- General -------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+main {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+h1 {
+  color: var(--primary);
+  margin-bottom: 30px;
+}
+
+a {
+  color: var(--secondary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* -------------------- Navbar -------------------- */
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 20px;
+  background-color: var(--primary);
+}
+
+nav a {
+  color: var(--surface);
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: var(--border);
+}
+
+/* -------------------- Car Cards -------------------- */
+
+.car-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.car-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.car-card h2 {
+  color: var(--primary);
+  margin-top: 0;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.car-card h2 a {
+  color: var(--primary);
+}
+
+.car-card p {
+  margin: 8px 0;
+}
+
+.car-card:hover {
+  border-color: var(--secondary);
+  transform: translateY(-5px); /*move upwards*/
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  text-decoration: none;
+}
+
+.price {
+  color: var(--secondary);
+  font-size: 24px;
+}
+
+.available {
+  color: var(--success);
+  font-weight: bold;
+}
+
+.unavailable {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.edit {
+  display: block;
+  background-color: var(--secondary);
+  color: var(--surface);
+  text-align: center;
+  padding: 12px;
+  border-radius: 6px;
+  margin-top: auto;
+}
+
+.edit:hover {
+  opacity: 0.85;
+  text-decoration: none;
+}
+/* -------------------- Car Images -------------------- */
+
+.car-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.show-image {
+  width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.car-show {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.car-details {
+  padding: 20px;
+  background-color: var(--surface);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+/* -------------------- Forms -------------------- */
+
+form {
+  display: grid;
+  gap: 15px;
+  max-width: 500px;
+  padding: 25px;
+  margin-bottom: 20px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+label {
+  font-weight: bold;
+}
+
+input {
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+input:focus {
+  outline: 2px solid var(--secondary);
+}
+
+#isAvailable {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--secondary);
+  cursor: pointer;
+}
+
+/* -------------------- Buttons -------------------- */
+
+button {
+  padding: 12px 20px;
+  background-color: var(--secondary);
+  color: var(--surface);
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+/* -------------------- Delete Button -------------------- */
+
+.delete {
+  background-color: var(--accent);
+}
+.delete-form {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+}
