@@ -26,6 +26,11 @@ const show = async (req, res) => {
   const car = await Car.findById(req.params.id);
   res.render("show.ejs", { car: car });
 };
+
+const deleteCar = async (req,res) => {
+    await Car.findByIdAndDelete(req.params.id);
+    res.redirect("/cars");
+}
 module.exports = 
 {
     index,
@@ -34,4 +39,5 @@ module.exports =
     create,
     update,
     show,
+    deleteCar,
 }
