@@ -1,4 +1,5 @@
 const User = require("../models/user.js");
+const Reservation = require("../models/reservation.js");
 const bcrypt = require("bcrypt");
 
 let home = (req, res) => {
@@ -64,8 +65,23 @@ const signOut = async (req, res) => {
     res.redirect("/");
   });
 };
-const showDashboard = (req, res) => {
-  res.render("dashboard.ejs", { user: req.session.user });
+const showDashboard = async (req, res) => {
+  const user = req.session.user;
+  let reservations;
+
+  if (user.role === "Customer") {
+    reservations = await Reservation.find({ customer: user._id }).populate(
+      "car",
+    );
+  } else if (user.role === "Employee" || user.role === "Admin") {
+    reservations = await Reservation.find()
+      .populate("car")
+      .populate("customer", "username");
+  } else {
+    return res.sendStatus(403);
+  }
+
+  res.render("dashboard.ejs", { title: "Dashboard", reservations });
 };
 
 module.exports = {

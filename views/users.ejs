@@ -1,0 +1,55 @@
+<%- include("./partials/head") %>
+
+    <body>
+        <%- include("./partials/navbar") %>
+
+            <main>
+                <h1>Manage Users</h1>
+
+                <a href="/dashboard">Back to Dashboard</a>
+
+                <div class="users">
+                    <% users.forEach((account)=> { %>
+
+                        <div class="user-card">
+                            <h3>
+                                <%= account.username %>
+                            </h3>
+                            <p>Current Role: <%= account.role %>
+                            </p>
+
+                            <% if (String(account._id) !==String(user._id)) { %>
+
+                                <form
+                                    action="/users/<%= account._id %>?_method=PUT"
+                                    method="POST">
+                                    <label for="role-<%= account._id %>">Change Role</label>
+
+                                    <select name="role" id="role-<%= account._id %>">
+                                        <option value="Customer" <%=account.role==="Customer" ? "selected" : "" %>>
+                                            Customer
+                                        </option>
+
+                                        <option value="Employee" <%=account.role==="Employee" ? "selected" : "" %>>
+                                            Employee
+                                        </option>
+
+                                        <option value="Admin" <%=account.role==="Admin" ? "selected" : "" %>>
+                                            Admin
+                                        </option>
+                                    </select>
+
+                                    <button type="submit">Update Role</button>
+                                </form>
+
+                                <% } else { %>
+                                    <p>Your account</p>
+                                    <% } %>
+                        </div>
+
+                        <% }); %>
+                </div>
+            </main>
+    </body>
+
+    </html>

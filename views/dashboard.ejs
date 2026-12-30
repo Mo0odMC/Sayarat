@@ -1,18 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
+<%- include("./partials/head") %>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
-</head>
+    <body>
+        <%- include("./partials/navbar") %>
 
-<body>
-    <h1>
-        <%= user.username %>'s Dashboard
-    </h1>
-    <p>Only signed-in users can see this page.</p>
-    <p><a href="/">Return home</a></p>
-</body>
+            <main>
+                <h1>Welcome, <%= user.username %>
+                </h1>
+                <p>
+                    <%= user.role %> Dashboard
+                </p>
 
-</html>
+                <% if (user.role==="Admin" ) { %>
+                    <a href="/users" class="manage-users">Manage Users</a>
+                    <% } %>
+
+                        <% if (user.role==="Customer" ) { %>
+                            <h2>My Reservations</h2>
+                            <% } else { %>
+                                <h2>All Reservations</h2>
+                                <% } %>
+
+                                    <% if (reservations.length===0) { %>
+                                        <p>No reservations found.</p>
+                                        <% } %>
+
+                                            <div class="reservations">
+                                                <% reservations.forEach((reservation)=> { %>
+
+                                                    <div class="reservation-card">
+                                                        <% if (reservation.car) { %>
+                                                            <h3>
+                                                                <%= reservation.car.brand %>
+                                                                    <%= reservation.car.model %>
+                                                            </h3>
+                                                            <% } else { %>
+                                                                <h3>Vehicle unavailable</h3>
+                                                                <% } %>
+
+                                                                    <% if (user.role !=="Customer" ) { %>
+                                                                        <p>
+                                                                            Customer: <%= reservation.customer?.username
+                                                                                || "Unavailable" %>
+                                                                        </p>
+                                                                        <% } %>
+
+                                                                            <p>Appointment: <%=
+                                                                                    reservation.appointmentDate?.toLocaleString("en-GB")
+                                                                                    %>
+                                                                            </p>
+                                                                            <p>Status: <%= reservation.status %>
+                                                                            </p>
+                                                    </div>
+
+                                                    <% }); %>
+                                            </div>
+            </main>
+    </body>
+
+    </html>

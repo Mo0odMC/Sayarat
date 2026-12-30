@@ -10,6 +10,7 @@ const methodOverride = require("method-override");
 const morgan = require("morgan");
 const authCtrl = require("./controller/auth");
 const carCtrl = require("./controller/car");
+const userCtrl = require("./controller/user");
 
 const isSignedIn = require("./middleware/is-signed-in");
 const passUserToView = require("./middleware/pass-user-to-view");
@@ -39,7 +40,6 @@ app.use(
 );
 app.use(passUserToView);
 
-
 // ---------------- ROUTES ------------------- //
 app.get("/", authCtrl.home);
 app.get("/auth/sign-up", authCtrl.showSignUpForm);
@@ -56,6 +56,8 @@ app.get("/cars/:id", carCtrl.show);
 app.get("/cars/:id/edit", isSignedIn, isStaff, carCtrl.edit);
 app.put("/cars/:id", isSignedIn, isStaff, carCtrl.update);
 app.delete("/cars/:id", isSignedIn, isAdmin, carCtrl.deleteCar);
+app.get("/users", isSignedIn, isAdmin, userCtrl.index);
+app.put("/users/:id", isSignedIn, isAdmin, userCtrl.update);
 
 // ------------ SERVER LISTENING ------------- //
 const port = process.env.PORT || 3000;

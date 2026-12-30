@@ -44,27 +44,69 @@ a:hover {
   text-decoration: underline;
 }
 
+.inventory-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.add-listing {
+  background-color: var(--secondary);
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.add-listing:hover {
+  background-color: var(--primary);
+}
+
 /* -------------------- Navbar -------------------- */
 
 nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 30px;
-  padding: 20px;
-  background-color: var(--primary);
+  gap: 2rem;
+  padding: 1rem 2rem;
+  background-color: var(--secondary);
+  color: white;
 }
 
 nav a {
-  color: var(--surface);
-  font-weight: bold;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
 }
 
 nav a:hover {
-  color: var(--border);
+  color: var(--primary);
 }
 
+nav span {
+  color: white;
+}
+
+nav form {
+  display: flex;
+  background: none;
+  box-shadow: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  width: auto;
+}
+
+nav button {
+  margin: 0;
+  padding: 0.6rem 1.2rem;
+  width: auto;
+  cursor: pointer;
+}
 /* -------------------- Car Cards -------------------- */
 
 .car-list {
