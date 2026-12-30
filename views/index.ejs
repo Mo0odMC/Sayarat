@@ -1,45 +1,49 @@
 <%- include("./partials/head") %>
-    <%- include("./partials/navbar") %>
 
-        <main>
-            <div class="inventory-header">
-                <h1>Car Inventory</h1>
+    <body>
+        <%- include("./partials/navbar") %>
 
-                <% if (user && (user.role==="Admin" || user.role==="Employee" )) { %>
-                    <a href="/cars/new" class="add-listing">+ Add Listing</a>
+            <main>
+                <div class="inventory-header">
+                    <h1>Car Inventory</h1>
+
+                    <% if (user && (user.role==="Admin" || user.role==="Employee" )) { %>
+                        <a href="/cars/new" class="add-listing">+ Add Listing</a>
+                        <% } %>
+                </div>
+
+                <% if (cars.length===0) { %>
+                    <p>No vehicles available at the moment.</p>
                     <% } %>
-            </div>
 
-            <% if (cars.length===0) { %>
-                <p>No vehicles available at the moment.</p>
-                <% } %>
+                        <div class="car-list">
+                            <% cars.forEach((car)=> { %>
+                                <a class="car-card" href="/cars/<%= car._id %>">
 
-                    <div class="car-list">
-                        <% cars.forEach((car)=> { %>
-                            <a class="car-card" href="/cars/<%= car._id %>">
+                                    <img class="car-image" src="<%= car.image %>"
+                                        alt="<%= car.brand %> <%= car.model %>" />
 
-                                <img class="car-image" src="<%= car.image %>" alt="<%= car.brand %> <%= car.model %>" />
+                                    <h2>
+                                        <%= car.brand %>
+                                            <%= car.model %>
+                                    </h2>
 
-                                <h2>
-                                    <%= car.brand %>
-                                        <%= car.model %>
-                                </h2>
+                                    <p>Year: <%= car.year %>
+                                    </p>
+                                    <p>Color: <%= car.color %>
+                                    </p>
+                                    <p>Mileage: <%= car.mileage %> KM</p>
+                                    <p>Condition: <%= car.condition %>
+                                    </p>
 
-                                <p>Year: <%= car.year %>
-                                </p>
-                                <p>Color: <%= car.color %>
-                                </p>
-                                <p>Mileage: <%= car.mileage %> KM</p>
-                                <p>Condition: <%= car.condition %>
-                                </p>
-
-                                <h3 class="price">
-                                    <%= car.price %> BHD
-                                </h3>
+                                    <h3 class="price">
+                                        <%= car.price %> BHD
+                                    </h3>
+                                </a>
                                 <% }) %>
-                    </div>
-                    </div>
-        </main>
-        </body>
+                        </div>
 
-        </html>
+            </main>
+    </body>
+
+    </html>
