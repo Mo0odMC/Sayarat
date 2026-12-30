@@ -65,6 +65,63 @@ a:hover {
   background-color: var(--primary);
 }
 
+/* ---------------- HOME PAGE ---------------- */
+
+.home {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+  min-height: 80vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.home-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.home-content h1 {
+  font-size: 3rem;
+  margin: 0;
+  color: var(--text);
+}
+
+.home-content h2 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin: 0;
+  color: var(--text);
+}
+
+.browse {
+  display: inline-block;
+  background-color: var(--secondary);
+  color: var(--background);
+  padding: 1rem 3rem;
+  margin-top: 2rem;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.browse:hover {
+  background-color: var(--primary);
+}
+
+.home-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
 /* -------------------- Navbar -------------------- */
 
 nav {

@@ -1,14 +1,21 @@
-<%- include('./partials/head') %>
-<%- include('./partials/navbar') %>
+<%- include("./partials/head") %>
 
-<body>
+  <body>
+    <%- include("./partials/navbar") %>
 
-<h1>Welcome to Sayarat</h1>
-<h2>Your best Car dealership</h2>
-<a href="/cars"><button>Browse Cars</button></a>
+      <main class="home">
+        <div class="home-content">
+          <h1>Welcome to Sayarat</h1>
+          <h2>Your best car dealership</h2>
 
-<img src="https://ymimg1.b8cdn.com/resized/used_car/2026/11/25/2157363/pictures/17373806/webp_listing_main_gcc_post_2025_mazda_mazda6_25pureauto_2525199_1_6b04286f19b83_2525199.webp" alt="car photo">
+          <a href="/cars" class="browse">Browse Listings</a>
+        </div>
 
-</body>
+        <img
+          class="home-image"
+          src="https://ymimg1.b8cdn.com/resized/used_car/2026/11/25/2157363/pictures/17373806/webp_listing_main_gcc_post_2025_mazda_mazda6_25pureauto_2525199_1_6b04286f19b83_2525199.webp"
+          alt="Mazda 6" />
+      </main>
+  </body>
 
-</html>
+  </html>
