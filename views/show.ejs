@@ -1,51 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="/style.css" />
-    <title><%= car.brand %> <%= car.model %></title>
-  </head>
-  <body>
+    <title>
+        <%= car.brand %>
+            <%= car.model %>
+    </title>
+</head>
+
+<body>
     <%- include("./partials/navbar") %>
 
-    <main>
-      <h1><%= car.brand %> <%= car.model %></h1>
+        <main>
+            <h1>
+                <%= car.brand %>
+                    <%= car.model %>
+            </h1>
 
-      <div class="car-show">
-        <div class="car-details">
-          <p>Brand: <%= car.brand %></p>
-          <p>Model: <%= car.model %></p>
-          <p>Year: <%= car.year %></p>
-          <p>Color: <%= car.color %></p>
-          <p>Mileage: <%= car.mileage %> KM</p>
-          <p>Transmission: <%= car.transmission %></p>
-          <p>Condition: <%= car.condition %></p>
+            <div class="car-show">
+                <div class="car-details">
+                    <p>Brand: <%= car.brand %>
+                    </p>
+                    <p>Model: <%= car.model %>
+                    </p>
+                    <p>Year: <%= car.year %>
+                    </p>
+                    <p>Color: <%= car.color %>
+                    </p>
+                    <p>Mileage: <%= car.mileage %> KM</p>
+                    <p>Transmission: <%= car.transmission %>
+                    </p>
+                    <p>Condition: <%= car.condition %>
+                    </p>
 
-          <h3 class="price"><%= car.price %> BHD</h3>
+                    <h3 class="price">
+                        <%= car.price %> BHD
+                    </h3>
 
+                    <% if (user && (user.role==="Admin" || user.role==="Employee" )) { %>
+                        <form
+                            class="edit-form"
+                            action="/cars/<%= car._id %>/edit"
+                            method="GET">
+                            <button type="submit" class="edit">Edit Car</button>
+                        </form>
+                        <% } %>
+                            <% if (user && (user.role==="Admin" ||
+                                (user.role==="Employee" && car.owner && car.owner.equals(user._id)))) { %>
+                                <form
+                                    class="delete-form"
+                                    action="/cars/<%= car._id %>?_method=DELETE"
+                                    method="POST">
+                                    <button type="submit" class="delete">Delete Car</button>
+                                </form>
+                                <% } %>
+                                    <a href="/cars">Back to Cars</a>
+                </div>
 
-          <a href="/cars/<%= car._id %>/edit">Edit Car</a>
+                <% if (car.image) { %>
+                    <img
+                        class="show-image"
+                        src="<%= car.image %>"
+                        alt="<%= car.brand %> <%= car.model %>" />
+                    <% } %>
+            </div>
+        </main>
+</body>
 
-          <form
-            class="delete-form"
-            action="/cars/<%= car._id %>?_method=DELETE"
-            method="POST"
-          >
-            <button type="submit" class="delete">Delete Car</button>
-          </form>
-
-          <a href="/cars">Back to Cars</a>
-        </div>
-
-        <% if (car.image) { %>
-          <img
-            class="show-image"
-            src="<%= car.image %>"
-            alt="<%= car.brand %> <%= car.model %>"
-          />
-        <% } %>
-      </div>
-    </main>
-  </body>
 </html>

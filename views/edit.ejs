@@ -1,41 +1,58 @@
-
-    <%- include("./partials/head") %>
+<%- include("./partials/head") %>
     <%- include("./partials/navbar") %>
 
-    <main>
-      <h1>Edit <%= car.brand %> <%= car.model %></h1>
+        <main>
+            <h1>Edit <%= car.brand %>
+                    <%= car.model %>
+            </h1>
 
-      <form action="/cars/<%= car._id %>?_method=PUT" method="POST">
-        <label for="brand">Brand:</label>
-        <input type="text" id="brand" name="brand" value="<%= car.brand %>" required />
+            <form action="/cars/<%= car._id %>?_method=PUT" method="POST">
+                <label for="brand">Brand:</label>
+                <input type="text" id="brand" name="brand" value="<%= car.brand %>" required />
 
-        <label for="model">Model:</label>
-        <input type="text" id="model" name="model" value="<%= car.model %>" required />
+                <label for="model">Model:</label>
+                <input type="text" id="model" name="model" value="<%= car.model %>" required />
 
-        <label for="year">Year:</label>
-        <input type="number" id="year" name="year" value="<%= car.year %>" required />
+                <label for="year">Year:</label>
+                <input type="number" id="year" name="year" value="<%= car.year %>" required />
 
-        <label for="color">Color:</label>
-        <input type="text" id="color" name="color" value="<%= car.color %>" required />
+                <label for="color">Color:</label>
+                <input type="text" id="color" name="color" value="<%= car.color %>" required />
 
-        <label for="mileage">Mileage (KM):</label>
-        <input type="number" id="mileage" name="mileage" value="<%= car.mileage %>" required />
+                <label for="mileage">Mileage (KM):</label>
+                <input type="number" id="mileage" name="mileage" value="<%= car.mileage %>" required />
 
-        <label for="price">Price (BHD):</label>
-        <input type="number" id="price" name="price" value="<%= car.price %>" step="0.001" required />
-        <label for="image">Image URL:</label>
-        <input type="url" id="image" name="image" value="<%= car.image %>" required />
-        <label for="vin">VIN:</label>
-        <input type="text" id="vin" name="vin" value="<%= car.vin %>" required/>
-        <label for="transmission">Transmission:</label>
-        <input type="text" id="transmission" name="transmission" value="<%= car.transmission %>" required/>
-        <label for="condition">Condition:</label>
-        <input type="text" id="condition" name="condition" value="<%= car.condition %>" required/>
+                <label for="price">Price (BHD):</label>
+                <input type="number" id="price" name="price" value="<%= car.price %>" step="0.001" required />
+                <label for="image">Image URL:</label>
+                <input type="url" id="image" name="image" value="<%= car.image %>" required />
+                <label for="vin">VIN:</label>
+                <input type="text" id="vin" name="vin" value="<%= car.vin %>" required />
+                <select name="transmission" id="transmission" required>
+                    <option value="automatic" <%=car.transmission==="automatic" ? "selected" : "" %>>
+                        automatic
+                    </option>
+                    <option value="manual" <%=car.transmission==="manual" ? "selected" : "" %>>
+                        manual
+                    </option>
+                    <option value="electric" <%=car.transmission==="electric" ? "selected" : "" %>>
+                        electric
+                    </option>
+                </select>
+                <label for="condition">Condition:</label>
+                <select name="condition" id="condition" required>
+                    <option value="new" <%=car.condition==="new" ? "selected" : "" %>>
+                        New
+                    </option>
+                    <option value="used" <%=car.condition==="used" ? "selected" : "" %>>
+                        Used
+                    </option>
+                </select>
+                <button type="submit">Update Car</button>
+            </form>
 
-        <button type="submit">Update Car</button>
-      </form>
+            <a href="/cars/<%= car._id %>">Cancel</a>
+        </main>
+        </body>
 
-      <a href="/cars/<%= car._id %>">Cancel</a>
-    </main>
-  </body>
-</html>
+        </html>

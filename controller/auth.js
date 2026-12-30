@@ -12,10 +12,20 @@ const signUp = async (req, res) => {
   const userInDatabase = await User.findOne({ username: req.body.username });
 
   if (userInDatabase) {
-    return res.send("Username already taken.");
+    return res
+      .status(409)
+      .render("error.ejs", {
+        title: "Registration Failed",
+        message: "Username already taken.",
+      });
   }
   if (req.body.password !== req.body.confirmPassword) {
-    return res.send("Password and Confirm Password must match");
+    return res
+      .status(400)
+      .render("error.ejs", {
+        title: "Registration Failed",
+        message: "Passwords do not match.",
+      });
   }
   const hashedPassword = bcrypt.hashSync(req.body.password, 10);
 
@@ -39,14 +49,24 @@ const showSignInForm = (req, res) => {
 const signIn = async (req, res) => {
   const userInDatabase = await User.findOne({ username: req.body.username });
   if (!userInDatabase) {
-    return res.send("Login failed. Please try again.");
+    return res
+      .status(401)
+      .render("error.ejs", {
+        title: "Login Failed",
+        message: "Incorrect username or password.",
+      });
   }
   const validPassword = bcrypt.compareSync(
     req.body.password,
     userInDatabase.password,
   );
   if (!validPassword) {
-    return res.send("Login failed. Please try again.");
+    return res
+      .status(401)
+      .render("error.ejs", {
+        title: "Login Failed",
+        message: "Incorrect username or password.",
+      });
   }
 
   req.session.user = {
@@ -78,7 +98,12 @@ const showDashboard = async (req, res) => {
       .populate("car")
       .populate("customer", "username");
   } else {
-    return res.sendStatus(403);
+    return res
+      .status(403)
+      .render("error.ejs", {
+        title: "Access Denied",
+        message: "You do not have permission to access this page.",
+      });
   }
 
   res.render("dashboard.ejs", { title: "Dashboard", reservations });

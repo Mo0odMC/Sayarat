@@ -55,9 +55,20 @@ app.post("/cars", isSignedIn, isStaff, carCtrl.create);
 app.get("/cars/:id", carCtrl.show);
 app.get("/cars/:id/edit", isSignedIn, isStaff, carCtrl.edit);
 app.put("/cars/:id", isSignedIn, isStaff, carCtrl.update);
-app.delete("/cars/:id", isSignedIn, isAdmin, carCtrl.deleteCar);
+app.delete("/cars/:id", isSignedIn, isStaff, carCtrl.deleteCar);
 app.get("/users", isSignedIn, isAdmin, userCtrl.index);
 app.put("/users/:id", isSignedIn, isAdmin, userCtrl.update);
+
+// ---------------- 404 ERROR ---------------- //
+
+app.get("/*splat", (req, res) => {
+  res
+    .status(404)
+    .render("error.ejs", {
+      title: "Page Not Found",
+      message: "The requested page does not exist.",
+    });
+});
 
 // ------------ SERVER LISTENING ------------- //
 const port = process.env.PORT || 3000;

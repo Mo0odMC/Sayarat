@@ -11,13 +11,14 @@ const reservationSchema = new mongoose.Schema(
     appointmentDate: { type: Date, required: true },
     status: {
       type: String,
-      enum: ["Pending", "Approved", "Rejected", "Cancelled"],
+      required: true,
       default: "Pending",
+      enum: ["Pending", "Approved", "Rejected", "Cancelled", "Completed"],
     },
   },
   { timestamps: true },
 );
-
+//turn the schema to a reusable schema
 const Reservation = mongoose.model("Reservation", reservationSchema);
 
 module.exports = Reservation;
