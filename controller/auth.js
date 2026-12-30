@@ -2,7 +2,7 @@ const User = require("../models/user.js");
 const bcrypt = require("bcrypt");
 
 let home = (req, res) => {
-  res.render("home.ejs", { user: req.session.user , title: "Home Page" });
+  res.render("home.ejs", { user: req.session.user, title: "Home Page" });
 };
 const showSignUpForm = (req, res) => {
   res.render("auth/sign-up.ejs", { title: "Sign Up" });
@@ -17,9 +17,17 @@ const signUp = async (req, res) => {
     return res.send("Password and Confirm Password must match");
   }
   const hashedPassword = bcrypt.hashSync(req.body.password, 10);
-  req.body.password = hashedPassword;
-  const user = await User.create(req.body);
-  req.session.user = { username: user.username };
+
+  const user = await User.create({
+    username: req.body.username,
+    password: hashedPassword,
+  });
+
+  req.session.user = {
+    _id: user._id,
+    username: user.username,
+    role: user.role,
+  };
   await req.session.save(() => {
     res.redirect("/");
   });
@@ -40,7 +48,11 @@ const signIn = async (req, res) => {
     return res.send("Login failed. Please try again.");
   }
 
-  req.session.user = { username: userInDatabase.username };
+  req.session.user = {
+    _id: userInDatabase._id,
+    username: userInDatabase.username,
+    role: userInDatabase.role,
+  };
 
   await req.session.save(() => {
     res.redirect("/");
